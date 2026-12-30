@@ -1,0 +1,5 @@
+#!/bin/sh
+base=/usr/share/dno-driveinfo
+export PYTHONPATH="$base/vendor"
+export QT_PLUGIN_PATH="$base/vendor/PySide6/Qt/plugins"
+exec /usr/bin/python3 "$base/app.py" "$@"

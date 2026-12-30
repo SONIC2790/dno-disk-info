@@ -1,0 +1,19 @@
+.TH DRIVEINFO 1 "December 2026" "DNO.Disk Info 2.1.5"
+.SH NAME
+driveinfo \- display SMART statistics and monitor storage devices
+.SH SYNOPSIS
+.B driveinfo
+.RB [ \-\-tray ]
+.SH DESCRIPTION
+Read device information using lsblk and smartctl. The installed application
+uses PolicyKit to authorize one SMART session. Diagnostic self-tests require
+explicit confirmation in the application.
+.SH OPTIONS
+.TP
+.B \-\-tray
+Start in the system tray if available.
+.SH FILES
+Local measurements are stored in history.sqlite3 in the application data directory.
+.SH SEE ALSO
+.BR smartctl (8),
+.BR lsblk (8)

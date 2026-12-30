@@ -1,0 +1,10 @@
+VSVersionInfo(
+ ffi=FixedFileInfo(filevers=(2,1,5,0), prodvers=(2,1,5,0), mask=0x3f, flags=0x0, OS=0x40004, fileType=1, subtype=0, date=(0,0)),
+ kids=[StringFileInfo([StringTable('040904B0',[
+ StringStruct('CompanyName','DNO-iT'),
+ StringStruct('FileDescription','DNO.Disk Info'),
+ StringStruct('FileVersion','2.1.5'),
+ StringStruct('OriginalFilename','DNO.Disk.Info.exe'),
+ StringStruct('ProductName','DNO.Disk Info'),
+ StringStruct('ProductVersion','2.1.5')])]),
+ VarFileInfo([VarStruct('Translation',[1033,1200])])])

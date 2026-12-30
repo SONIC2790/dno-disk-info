@@ -1,0 +1,65 @@
+#!/usr/bin/python3 -I
+"""Authorized SMART session for installed system files only."""
+import json
+import os
+import stat
+import subprocess
+import sys
+
+sys.path.insert(0, "/usr/share/dno-driveinfo")
+from backend import smart
+
+
+def tool(name):
+    for directory in ("/usr/sbin", "/usr/bin", "/sbin", "/bin"):
+        path = os.path.join(directory, name)
+        if os.access(path, os.X_OK):
+            return path
+    raise FileNotFoundError(name)
+
+
+def serve(request):
+    action = request["action"]
+    if action not in ("refresh", "background", "short", "long"):
+        raise ValueError("Invalid request")
+    listing = subprocess.check_output([tool("lsblk"), "-J", "-d", "-o", "PATH,TYPE,TRAN"],
+                                      stdin=subprocess.DEVNULL, timeout=15)
+    results = {}
+    binary = tool("smartctl")
+    for disk in json.loads(listing)["blockdevices"]:
+        path = disk["path"]
+        if disk["type"] != "disk" or not path.startswith("/dev/"):
+            continue
+        try:
+            if not stat.S_ISBLK(os.stat(path).st_mode):
+                continue
+            usb = disk.get("tran") == "usb"
+            if action in ("short", "long"):
+                if path != request["path"]:
+                    continue
+                current = smart(binary, path, usb)
+                serial = current.get("data", {}).get("serial_number")
+                if not serial or serial != request.get("serial"):
+                    raise ValueError("Device identity changed")
+                if current["data"].get("_test_block"):
+                    return {"block": current["data"]["_test_block"]}
+                return smart(binary, path, usb, test=action, mode=current["mode"])
+            if path not in request.get("skip", []):
+                results[path] = smart(binary, path, usb, action == "background",
+                                      mode=modes.get(path) if action == "background" else None)
+                if "mode" in results[path]:
+                    modes[path] = results[path]["mode"]
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            results[path] = {"error": str(exc)}
+    if action in ("short", "long"):
+        return {"error": results.get(request["path"], {}).get("error") or "Device unavailable"}
+    return {"disks": results}
+
+
+modes = {}
+for line in sys.stdin:
+    try:
+        response = serve(json.loads(line))
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
+        response = {"error": str(exc)}
+    print(json.dumps(response), flush=True)

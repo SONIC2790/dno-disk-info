@@ -1,0 +1,6 @@
+DNO.Disk Info 2.1.5 — сторонние компоненты
+
+PySide6 Essentials 6.6.3.1 и Shiboken6 6.6.3.1 — LGPL-3.0 (официальные колёса PyPI, SHA-256 в манифесте). Применимы собственные уведомления Qt/PySide6. Qt 6.6.3 — отдельные DLL/.so, используются QtCore, QtGui, QtWidgets и связанные плагины. QtBase, QtSVG, QtImageFormats, QtWayland, QtTranslations: исходные версии по тегу v6.6.3. ICU 56.1 в Linux Qt runtime; Mesa 11.2.2 и LLVM 3.6.2 в Windows software OpenGL; оригинальные уведомления включены.
+smartmontools 7.5 r5714 (git 22539e09) — GPL-2.0-or-later. Windows поставляет неизменённый smartctl.exe как отдельный исполняемый файл; ROSA требует системный smartmontools. Полный исходный архив версии 7.5 и оригиналы COPYING/AUTHORS включены отдельно.
+Python 3.11.0 — PSF; PyInstaller 6.22.3 — GPL с исключением для приложений. Оригинальные тексты лицензий поставляются отдельно. Python LICENSE содержит уведомления о включённых компонентах (OpenSSL, libffi, SQLite и др.). Microsoft VC runtime распространяется в соответствии с условиями поставщика среды выполнения.
+Собственная лицензия DNO.Disk Info не ограничивает права на сторонние компоненты.

@@ -1,0 +1,7 @@
+
+packaging/*.sh text eol=lf
+packaging/driveinfo text eol=lf
+packaging/driveinfo-smart-session text eol=lf
+packaging/*.desktop text eol=lf
+packaging/*.py text eol=lf
+releases/**/SHA256SUMS.txt text eol=lf

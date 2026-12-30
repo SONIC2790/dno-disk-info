@@ -1,0 +1,12 @@
+build/
+release/
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.sqlite*
+*.db
+*.csv
+*.key
+*.pem
+GIT.md

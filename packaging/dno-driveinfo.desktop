@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DNO.Disk Info
+GenericName=Disk S.M.A.R.T. Information
+GenericName[ru]=Состояние накопителей
+Comment=View disk health and S.M.A.R.T. attributes
+Comment[ru]=Просмотр состояния дисков и атрибутов S.M.A.R.T.
+Exec=driveinfo
+Icon=dno-driveinfo
+Terminal=false
+Categories=System;Utility;
